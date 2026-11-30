@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>एडमिन — सरकारीसेतु</title>
+    <link rel="icon" href="https://smartexamacademy-cyber.github.io/smart-exam-academy/logo.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      .a-wrap { display: grid; gap: 16px; padding-block: 16px 64px; }
+      .a-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px; border-radius: var(--r-l); background: var(--hero-surface, #161f39); color: var(--hero-text, #f5f5f7); }
+      .a-top b { font: var(--type-heading); }
+      .a-top small { display: block; opacity: .75; font: var(--type-small); }
+      .a-card { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .a-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .a-stat { padding: 14px; border-radius: var(--r-m); background: var(--fill-tertiary); text-align: center; }
+      .a-stat b { display: block; font: var(--type-figure); font-variant-numeric: tabular-nums; }
+      .a-stat span { font: var(--type-caption); color: var(--text-secondary); }
+      .a-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .a-tab { min-height: 44px; padding: 6px 16px; border: 1px solid var(--stroke-primary); border-radius: 999px; background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      .a-tab[aria-pressed="true"] { background: var(--hero-surface, #161f39); color: #fff; border-color: transparent; }
+      .a-in, .a-sel, .a-ta { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); }
+      .a-ta { min-height: 90px; resize: vertical; }
+      .a-f { display: grid; gap: 4px; font: var(--type-label); }
+      .a-f small { color: var(--text-secondary); font: var(--type-caption); }
+      .a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .a-grid, .a-stats { grid-template-columns: 1fr 1fr; } .a-grid { grid-template-columns: 1fr; } }
+      .a-btn, .a-cta, .a-del { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: var(--r-s); font: var(--type-label); cursor: pointer; text-decoration: none; border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); }
+      .a-cta { background: var(--hero-surface, #161f39); color: #fff; border-color: transparent; }
+      .a-del { color: var(--fill-system-red, #d70015); }
+      .a-wa { background: #0a8f4e; color: #fff; border-color: transparent; }
+      .a-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .a-list { display: grid; gap: 10px; }
+      .a-item { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r-m); background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); }
+      .a-item h4 { font: var(--type-body-strong); }
+      .a-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font: var(--type-caption); color: var(--text-secondary); }
+      .a-meta strong { color: var(--text-primary); }
+      .a-msg { font: var(--type-small); white-space: pre-line; }
+      .a-err { color: var(--fill-system-red, #d70015); font: var(--type-small); }
+      .a-ok { color: var(--fill-system-green, #0a8f4e); font: var(--type-small); }
+      .a-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: var(--type-tag); background: var(--fill-tertiary); }
+      .s-0 { background: #fff1d6; } .s-1 { background: #e3eeff; } .s-2 { background: #e8e3ff; } .s-3 { background: #dcf5e7; } .s-4 { background: #fde2e2; }
+      [hidden] { display: none !important; }
+      #app { display: grid; gap: 16px; }
+      .a-center { max-width: 440px; margin: 8vh auto 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="a-wrap">
+        <header class="a-top">
+          <div><b>सरकारीसेतु — एडमिन</b><small id="who">लॉग इन करें</small></div>
+          <div class="a-row"><a class="a-btn" href="./" target="_blank" rel="noopener">साइट देखें ↗</a><button class="a-btn" id="logout" hidden>लॉग आउट</button></div>
+        </header>
+
+        <section id="login" class="a-card a-center" hidden>
+          <h3>एडमिन लॉग इन</h3>
+          <p class="fineprint">Smart Exam Academy एडमिन पैनल वाला ही ईमेल/पासवर्ड डालें, या Google से लॉग इन करें।</p>
+          <form id="lform" class="a-list">
+            <label class="a-f">ईमेल<input class="a-in" id="lem" type="email" autocomplete="username" required /></label>
+            <label class="a-f">पासवर्ड<input class="a-in" id="lpw" type="password" autocomplete="current-password" required /></label>
+            <button class="a-cta" type="submit">लॉग इन</button>
+          </form>
+          <button class="a-btn" id="glogin" type="button">Google से लॉग इन</button>
+          <p class="a-err" id="lerr" hidden></p>
+        </section>
+
+        <section id="denied" class="a-card a-center" hidden>
+          <h3>पहुँच नहीं है</h3>
+          <p>यह अकाउंट एडमिन नहीं है। सही एडमिन अकाउंट से लॉग इन करें।</p>
+          <button class="a-btn" id="logout2">दूसरे अकाउंट से लॉग इन</button>
+        </section>
+
+        <div id="app" hidden>
+          <div class="a-stats">
+            <div class="a-stat"><b id="c-today">–</b><span>आज के ऑर्डर</span></div>
+            <div class="a-stat"><b id="c-total">–</b><span>कुल ऑर्डर</span></div>
+            <div class="a-stat"><b id="c-pend">–</b><span>लंबित</span></div>
+          </div>
+          <div class="a-tabs" id="tabs">
+            <button class="a-tab" data-tab="orders" aria-pressed="true">ऑर्डर</button>
+            <button class="a-tab" data-tab="posts" aria-pressed="false">पोस्ट</button>
+            <button class="a-tab" data-tab="settings" aria-pressed="false">सेटिंग</button>
+          </div>
+
+          <section id="t-orders" class="a-list">
+            <div class="a-row">
+              <select class="a-sel" id="ofilter" style="max-width:220px"><option value="">सभी स्टेटस</option><option value="__pending">लंबित (सब खुले)</option></select>
+              <input class="a-in" id="osearch" placeholder="नाम / मोबाइल / ID / फ़ॉर्म खोजें" style="flex:1;min-width:180px" />
+            </div>
+            <div class="a-list" id="olist"><p class="fineprint">लोड हो रहा है…</p></div>
+          </section>
+
+          <section id="t-posts" class="a-list" hidden>
+            <form class="a-card" id="pform">
+              <h3 id="pform-h">नई पोस्ट</h3>
+              <label class="a-f">टाइटल *<input class="a-in" name="title" required maxlength="200" /></label>
+              <div class="a-grid">
+                <label class="a-f">कैटेगरी *<select class="a-sel" name="category" required></select></label>
+                <label class="a-f">पोस्ट की तारीख़<input class="a-in" name="postDate" type="date" /></label>
+              </div>
+              <div class="a-grid">
+                <label class="a-f">अंतिम तिथि (IST)<input class="a-in" name="lastDate" type="datetime-local" /><small>ख़ाली छोड़ें अगर पक्की तारीख़ नहीं पता। भरने पर "अंतिम तिथि नज़दीक" में countdown दिखेगा।</small></label>
+                <label class="a-f">फ़ीस<input class="a-in" name="fee" placeholder="जैसे: SC/ST ₹150 · बाकी: आधिकारिक नोटिस देखें" maxlength="300" /></label>
+              </div>
+              <label class="a-f">आधिकारिक लिंक<input class="a-in" name="officialLink" type="url" placeholder="https://..." /></label>
+              <label class="a-f">विवरण<textarea class="a-ta" name="desc" maxlength="3000"></textarea></label>
+              <div class="a-grid">
+                <label class="a-f">ज़रूरी डॉक्यूमेंट<textarea class="a-ta" name="documents" placeholder="हर डॉक्यूमेंट नई लाइन में"></textarea></label>
+                <label class="a-f">आवेदन के स्टेप<textarea class="a-ta" name="steps" placeholder="हर स्टेप नई लाइन में"></textarea></label>
+              </div>
+              <div class="a-row"><button class="a-cta" type="submit" id="psave">पोस्ट सेव करें</button><button class="a-btn" type="button" id="pcancel" hidden>नई पोस्ट बनाएँ (एडिट छोड़ें)</button><span class="a-ok" id="pok" hidden></span></div>
+              <p class="a-err" id="perr" hidden></p>
+            </form>
+            <input class="a-in" id="psearch" placeholder="पोस्ट खोजें" />
+            <div class="a-list" id="plist"></div>
+          </section>
+
+          <section id="t-settings" class="a-list" hidden>
+            <form class="a-card" id="sform">
+              <h3>सोशल लिंक और भुगतान</h3>
+              <p class="fineprint">जो ख़ाली होगा वह साइट पर नहीं दिखेगा।</p>
+              <label class="a-f">WhatsApp चैनल लिंक<input class="a-in" name="whatsapp" placeholder="https://whatsapp.com/channel/..." /></label>
+              <label class="a-f">Telegram लिंक<input class="a-in" name="telegram" placeholder="https://t.me/..." /></label>
+              <label class="a-f">YouTube लिंक<input class="a-in" name="youtube" placeholder="https://youtube.com/@..." /></label>
+              <label class="a-f">UPI ID<input class="a-in" name="upi" placeholder="name@upi" /></label>
+              <div class="a-row"><button class="a-cta" type="submit">सेटिंग सेव करें</button><span class="a-ok" id="sok" hidden>सेव हो गया ✓</span></div>
+              <p class="a-err" id="serr" hidden></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="config.js"></script>
+    <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); }, esc = BFS.esc;
+      firebase.initializeApp(BFS.firebase);
+      var auth = firebase.auth(), db = firebase.database();
+      var ORDERS = [], POSTS = [], subs = [];
+
+      function show(which) { ["login", "denied", "app"].forEach(function (k) { $(k).hidden = k !== which; }); }
+      function err(el, m) { $(el).textContent = m; $(el).hidden = !m; }
+      function authMsg(e) {
+        var c = (e && e.code) || "";
+        if (c === "auth/unauthorized-domain") return "यह डोमेन Firebase में अनुमति प्राप्त नहीं है। Firebase Console → Authentication → Settings → Authorized domains में smartexamacademy-cyber.github.io जोड़ें। तब तक ईमेल/पासवर्ड से लॉग इन करें।";
+        if (c === "auth/operation-not-allowed") return "Google लॉग इन Firebase में चालू नहीं है। ईमेल/पासवर्ड से लॉग इन करें।";
+        if (c === "auth/popup-blocked") return "पॉप-अप ब्लॉक हुआ। ब्राउज़र में पॉप-अप की अनुमति दें।";
+        if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
+        if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials") return "ईमेल या पासवर्ड ग़लत है।";
+        if (c === "auth/too-many-requests") return "बहुत बार कोशिश हुई। थोड़ी देर बाद करें।";
+        return "लॉग इन नहीं हो पाया: " + (e && (e.code || e.message) || "");
+      }
+      $("lform").addEventListener("submit", function (e) {
+        e.preventDefault(); err("lerr", "");
+        auth.signInWithEmailAndPassword($("lem").value.trim(), $("lpw").value).catch(function (x) { err("lerr", authMsg(x)); });
+      });
+      $("glogin").addEventListener("click", function () {
+        err("lerr", "");
+        auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (x) { err("lerr", authMsg(x)); });
+      });
+      function out() { auth.signOut(); }
+      $("logout").onclick = out; $("logout2").onclick = out;
+
+      auth.onAuthStateChanged(function (u) {
+        subs.forEach(function (r) { r.off(); }); subs = [];
+        $("logout").hidden = !u;
+        if (!u) { $("who").textContent = "लॉग इन करें"; show("login"); return; }
+        $("who").textContent = u.email || u.uid;
+        if (u.uid !== BFS.ADMIN_UID) { show("denied"); return; }
+        show("app"); start();
+      });
+
+      // tabs
+      $("tabs").addEventListener("click", function (e) {
+        var b = e.target.closest(".a-tab"); if (!b) return;
+        [].forEach.call(this.children, function (t) { t.setAttribute("aria-pressed", t === b); });
+        ["orders", "posts", "settings"].forEach(function (k) { $("t-" + k).hidden = k !== b.dataset.tab; });
+      });
+
+      // selects
+      BFS.STATUSES.forEach(function (s) { $("ofilter").insertAdjacentHTML("beforeend", "<option>" + s + "</option>"); });
+      var pf = $("pform");
+      pf.elements.category.innerHTML = BFS.CATS.slice(1).map(function (c) { return '<option value="' + c[0] + '">' + c[1] + "</option>"; }).join("");
+
+      function istDayStart() {
+        var now = Date.now(), off = 330 * 60000;
+        return Math.floor((now + off) / 864e5) * 864e5 - off;
+      }
+      function fmt(ms) { return ms ? BFS.hDate(new Date(ms).toISOString()) : ""; }
+      var CLOSED = { "रसीद भेजी गई": 1, "रद्द": 1 };
+
+      function start() {
+        var oref = db.ref("form_seva/orders"); subs.push(oref);
+        oref.on("value", function (snap) {
+          var v = snap.val() || {};
+          ORDERS = Object.keys(v).map(function (k) { var o = v[k] || {}; o.id = k; return o; })
+            .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          var t0 = istDayStart();
+          $("c-today").textContent = ORDERS.filter(function (o) { return (o.createdAt || 0) >= t0; }).length;
+          $("c-total").textContent = ORDERS.length;
+          $("c-pend").textContent = ORDERS.filter(function (o) { return !CLOSED[o.status]; }).length;
+          renderOrders();
+        }, function (e) { $("olist").innerHTML = '<p class="a-err">ऑर्डर लोड नहीं हुए: ' + esc(e.message) + "</p>"; });
+
+        var pref = db.ref("form_seva/posts"); subs.push(pref);
+        pref.on("value", function (snap) {
+          var v = snap.val() || {};
+          POSTS = Object.keys(v).map(function (k) { var p = v[k] || {}; p.id = k; return p; })
+            .sort(function (a, b) { var A = a.postDate || "", B = b.postDate || ""; return A !== B ? (A < B ? 1 : -1) : (b.createdAt || 0) - (a.createdAt || 0); });
+          renderPosts();
+        });
+
+        var sref = db.ref("form_seva/settings"); subs.push(sref);
+        sref.on("value", function (snap) {
+          var s = snap.val() || {}, f = $("sform").elements;
+          ["whatsapp", "telegram", "youtube", "upi"].forEach(function (k) { if (document.activeElement !== f[k]) f[k].value = s[k] || ""; });
+        });
+      }
+
+      // orders
+      $("ofilter").onchange = renderOrders; $("osearch").oninput = renderOrders;
+      function renderOrders() {
+        var f = $("ofilter").value, q = $("osearch").value.trim().toLowerCase();
+        var list = ORDERS.filter(function (o) {
+          if (f === "__pending" && CLOSED[o.status]) return false;
+          if (f && f !== "__pending" && o.status !== f) return false;
+          if (q && (o.id + " " + o.name + " " + o.mobile + " " + o.form + " " + o.district).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        if (!list.length) { $("olist").innerHTML = '<p class="fineprint">कोई ऑर्डर नहीं।</p>'; return; }
+        // keep a note the admin is typing
+        var typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.note;
+        var keep = {}; [].forEach.call(document.querySelectorAll("[data-note]"), function (t) { if (t.dataset.dirty) keep[t.dataset.note] = t.value; });
+        $("olist").innerHTML = list.map(function (o) {
+          var si = BFS.STATUSES.indexOf(o.status);
+          var waText = "नमस्ते " + (o.name || "") + " जी,\nसरकारीसेतु से — आपका ऑर्डर " + o.id + " (" + (o.form || "") + ")\nस्टेटस: " + (o.status || "") +
+            (o.adminNote ? "\n" + o.adminNote : "") + "\n\nस्टेटस देखें: " + BFS.PAGE + "?order=" + o.id + "#status";
+          return '<article class="a-item" data-id="' + esc(o.id) + '">' +
+            '<div class="a-row" style="justify-content:space-between"><h4>' + esc(o.name) + ' <span class="a-pill s-' + (si < 0 ? 0 : si) + '">' + esc(o.status) + "</span></h4><code>" + esc(o.id) + "</code></div>" +
+            '<p class="a-meta"><span>📱 <strong>' + esc(o.mobile) + "</strong></span><span>फ़ॉर्म: <strong>" + esc(o.form) + "</strong></span><span>" + esc(o.district) + " · " + esc(o.category) +
+            "</span><span>₹" + esc(o.price) + "</span><span>" + esc(fmt(o.createdAt)) + "</span></p>" +
+            (o.message ? '<p class="a-msg">💬 ' + esc(o.message) + "</p>" : "") +
+            '<div class="a-grid"><label class="a-f">स्टेटस<select class="a-sel" data-status="' + esc(o.id) + '">' +
+            BFS.STATUSES.map(function (s) { return "<option" + (s === o.status ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
+            '<label class="a-f">ग्राहक के लिए नोट (स्टेटस पेज पर दिखेगा)<textarea class="a-ta" style="min-height:44px" maxlength="1000" data-note="' + esc(o.id) + '">' + esc(keep[o.id] != null ? keep[o.id] : (o.adminNote || "")) + "</textarea></label></div>" +
+            '<div class="a-row"><button class="a-cta" data-save="' + esc(o.id) + '">सेव करें</button>' +
+            '<a class="a-btn a-wa" target="_blank" rel="noopener" href="https://wa.me/91' + esc(o.mobile) + "?text=" + encodeURIComponent(waText) + '">WhatsApp ग्राहक को</a>' +
+            '<a class="a-btn" href="tel:+91' + esc(o.mobile) + '">कॉल</a><span class="a-ok" data-ok="' + esc(o.id) + '" hidden>सेव ✓</span></div></article>';
+        }).join("");
+        if (typing) { var el = document.querySelector('[data-note="' + typing + '"]'); if (el) { el.focus(); el.dataset.dirty = "1"; } }
+      }
+      $("olist").addEventListener("input", function (e) { if (e.target.dataset.note) e.target.dataset.dirty = "1"; });
+      $("olist").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-save]"); if (!b) return;
+        var id = b.dataset.save;
+        var st = document.querySelector('[data-status="' + id + '"]').value;
+        var note = document.querySelector('[data-note="' + id + '"]').value.trim().slice(0, 1000);
+        b.disabled = true;
+        var upd = { status: st, adminNote: note || null };
+        db.ref("form_seva/orders/" + id).update(upd).then(function () {
+          var ok = document.querySelector('[data-ok="' + id + '"]'); if (ok) { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2500); }
+        }, function (x) { alert("सेव नहीं हुआ: " + x.message); }).then(function () { b.disabled = false; });
+      });
+
+      // posts
+      var editing = null;
+      function toLocal(iso) {
+        if (!iso) return "";
+        var t = Date.parse(iso); if (isNaN(t)) return "";
+        var d = new Date(t + 330 * 60000); return d.toISOString().slice(0, 16);
+      }
+      function fromLocal(v) { return v ? v + ":00+05:30" : ""; }
+      function todayIST() { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+      function resetPost() {
+        editing = null; pf.reset(); pf.elements.postDate.value = todayIST();
+        $("pform-h").textContent = "नई पोस्ट"; $("pcancel").hidden = true; $("psave").textContent = "पोस्ट सेव करें";
+      }
+      resetPost();
+      $("pcancel").onclick = resetPost;
+      $("psearch").oninput = renderPosts;
+      function renderPosts() {
+        var q = $("psearch").value.trim().toLowerCase();
+        var list = POSTS.filter(function (p) { return !q || (p.title || "").toLowerCase().indexOf(q) !== -1; });
+        $("plist").innerHTML = list.length ? list.map(function (p) {
+          var open = p.lastDate && Date.parse(p.lastDate) > Date.now();
+          return '<article class="a-item"><h4>' + esc(p.title) + "</h4>" +
+            '<p class="a-meta"><span class="a-pill">' + esc(BFS.catName(p.category)) + "</span><span>पोस्ट: " + esc(p.postDate || "-") + "</span><span>अंतिम तिथि: <strong>" +
+            esc(p.lastDate ? BFS.hDate(p.lastDate) + (open ? "" : " (निकल गई)") : "—") + "</strong></span></p>" +
+            '<div class="a-row"><button class="a-btn" data-edit="' + esc(p.id) + '">एडिट</button><button class="a-del" data-pdel="' + esc(p.id) + '">डिलीट</button>' +
+            '<a class="a-btn" href="./#post-' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">देखें ↗</a></div></article>';
+        }).join("") : '<p class="fineprint">कोई पोस्ट नहीं।</p>';
+      }
+      $("plist").addEventListener("click", function (e) {
+        var ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-pdel]");
+        if (ed) {
+          var p = POSTS.filter(function (x) { return x.id === ed.dataset.edit; })[0]; if (!p) return;
+          editing = p.id; var f = pf.elements;
+          ["title", "category", "postDate", "fee", "officialLink", "desc", "documents", "steps"].forEach(function (k) { f[k].value = p[k] || ""; });
+          f.lastDate.value = toLocal(p.lastDate);
+          $("pform-h").textContent = "पोस्ट एडिट करें"; $("pcancel").hidden = false; $("psave").textContent = "बदलाव सेव करें";
+          pf.scrollIntoView({ behavior: "smooth" });
+        } else if (del) {
+          var pp = POSTS.filter(function (x) { return x.id === del.dataset.pdel; })[0];
+          if (pp && confirm("यह पोस्ट हमेशा के लिए डिलीट करें?\n\n" + pp.title)) {
+            db.ref("form_seva/posts/" + pp.id).remove().catch(function (x) { alert("डिलीट नहीं हुआ: " + x.message); });
+            if (editing === pp.id) resetPost();
+          }
+        }
+      });
+      pf.addEventListener("submit", function (e) {
+        e.preventDefault(); err("perr", "");
+        var f = pf.elements, link = f.officialLink.value.trim();
+        if (link && !/^https?:\/\//i.test(link)) { err("perr", "लिंक https:// से शुरू होना चाहिए।"); return; }
+        var data = {
+          title: f.title.value.trim(), category: f.category.value, postDate: f.postDate.value || "",
+          lastDate: fromLocal(f.lastDate.value), fee: f.fee.value.trim(), officialLink: link,
+          desc: f.desc.value.trim(), documents: f.documents.value.trim(), steps: f.steps.value.trim()
+        };
+        if (!data.title) { err("perr", "टाइटल ज़रूरी है।"); return; }
+        var p;
+        if (editing) p = db.ref("form_seva/posts/" + editing).update(data);
+        else { data.createdAt = firebase.database.ServerValue.TIMESTAMP; p = db.ref("form_seva/posts").push(data); }
+        p.then(function () { $("pok").textContent = editing ? "बदलाव सेव हो गए ✓" : "पोस्ट जुड़ गई ✓"; $("pok").hidden = false; setTimeout(function () { $("pok").hidden = true; }, 3000); resetPost(); },
+          function (x) { err("perr", "सेव नहीं हुआ: " + x.message); });
+      });
+
+      // settings
+      $("sform").addEventListener("submit", function (e) {
+        e.preventDefault(); err("serr", "");
+        var f = this.elements, d = {};
+        ["whatsapp", "telegram", "youtube", "upi"].forEach(function (k) { d[k] = f[k].value.trim(); });
+        db.ref("form_seva/settings").set(d).then(function () { $("sok").hidden = false; setTimeout(function () { $("sok").hidden = true; }, 2500); },
+          function (x) { err("serr", "सेव नहीं हुआ: " + x.message); });
+      });
+    })();
+    </script>
+  </body>
+</html>
