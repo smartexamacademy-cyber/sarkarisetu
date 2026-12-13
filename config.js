@@ -11,7 +11,7 @@ var BFS = {
   },
   ADMIN_UID: "pVswqBDmQ3YHH6BNMdIan2li55y1",
   WA: "917009466362",
-  PAGE: "https://smartexamacademy-cyber.github.io/sarkarisetu/",
+  PAGE: "https://smartexamacademy.tech/",
   CATS: [
     ["all", "सभी"], ["jobs", "नई नौकरी"], ["result", "रिज़ल्ट"], ["admit", "एडमिट कार्ड"],
     ["scholarship", "स्कॉलरशिप"], ["yojana", "सरकारी योजना"], ["admission", "एडमिशन"]
